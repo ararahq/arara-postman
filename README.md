@@ -2,7 +2,7 @@
 
 [![Docs](https://img.shields.io/badge/Docs-docs.ararahq.com-orange)](https://docs.ararahq.com)
 
-Official Postman collection for the [AraraHQ API](https://ararahq.com). Call every endpoint without writing code.
+Official Postman collection for the [AraraHQ API](https://ararahq.com). Try the main endpoints without writing code.
 
 AraraHQ: WhatsApp for Brazilian companies. Team inbox with AI, campaigns and systems connected through the API.
 
@@ -14,21 +14,20 @@ AraraHQ: WhatsApp for Brazilian companies. Team inbox with AI, campaigns and sys
 
 ## What's Included
 
-| Folder | Endpoints | Description |
-|--------|-----------|-------------|
-| Messages | 5 | Send templates, freeform, media, scheduled messages |
+| Folder | Requests | Description |
+|--------|----------|-------------|
+| Messages | 10 | Templates, freeform, media, scheduling, batch, SMS, email, upload |
 | Templates | 6 | Create, list, status, analytics, delete |
-| Campaigns | 5 | Create, list, estimate cost, CSV import |
-| Conversations | 4 | List, history, reply, send template |
+| Campaigns | 5 | Create, list, get, estimate cost, cancel |
+| Conversations | 4 | List, history, reply, 24h window |
 | Contacts | 4 | List, get, batch upsert, stats |
-| AI Brain | 11 | Knowledge base, rules, sources, audit, analytics |
-| API Keys | 4 | Create, list, reveal sandbox, revoke |
+| AI Brain | 7 | Knowledge base, configuration, test, handoffs |
 | Phone Numbers | 1 | List organization numbers |
-| Console | 9 | Wallet, billing, metrics, test messages |
-| Webhooks | 1 | Cart abandonment |
+| Wallet & Metrics | 5 | Balance, statement, metrics, message history |
+| Webhook Deliveries | 4 | Delivery log, retry, test |
 | Public | 1 | Health check |
 
-**51 requests** covering all API key-authenticated endpoints.
+**47 requests** for the main API key endpoints. The full reference is at [docs.ararahq.com](https://docs.ararahq.com). API keys and the webhook URL are managed in the dashboard.
 
 ## Authentication
 
