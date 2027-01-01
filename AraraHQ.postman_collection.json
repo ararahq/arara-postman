@@ -174,6 +174,146 @@
               ]
             }
           }
+        },
+        {
+          "name": "Send Batch",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/v1/messages/batch",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "messages",
+                "batch"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"templateName\": \"hello_world\",\n  \"messages\": [\n    {\n      \"receiver\": \"+5511999999999\",\n      \"templateVariables\": [\n        \"João\"\n      ]\n    },\n    {\n      \"receiver\": \"+5511988888888\",\n      \"templateVariables\": [\n        \"Maria\"\n      ]\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "List Batch Messages",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/v1/messages?batchId=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "messages"
+              ],
+              "query": [
+                {
+                  "key": "batchId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Send SMS",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/v1/messages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "messages"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receiver\": \"+5511999999999\",\n  \"channel\": \"sms\",\n  \"body\": \"Hello from Arara!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Send Email",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/v1/messages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "messages"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receiver\": \"customer@example.com\",\n  \"channel\": \"email\",\n  \"subject\": \"Your order\",\n  \"body\": \"Your order is on its way.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Upload Media",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/v1/media/upload",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "media",
+                "upload"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -418,6 +558,30 @@
               ]
             }
           }
+        },
+        {
+          "name": "Cancel Campaign",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/v1/campaigns/:id/cancel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "campaigns",
+                ":id",
+                "cancel"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -511,6 +675,33 @@
               "raw": "{\n  \"conversationId\": \"00000000-0000-0000-0000-000000000000\",\n  \"body\": \"Thanks for reaching out! How can I help?\"\n}"
             },
             "description": "Needs an open 24h window and an ADMIN key."
+          }
+        },
+        {
+          "name": "Check 24h Window",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/v1/conversations/window-status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "conversations",
+                "window-status"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phones\": [\n    \"+5511999999999\"\n  ]\n}"
+            }
           }
         }
       ]
@@ -616,7 +807,7 @@
     },
     {
       "name": "AI Brain",
-      "description": "Knowledge base and AI agent.",
+      "description": "Brain knowledge, configuration, test and handoffs. ADMIN key.",
       "item": [
         {
           "name": "Add Knowledge",
@@ -642,6 +833,142 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"type\": \"FAQ\",\n  \"content\": \"Our business hours are Monday to Friday, 9am to 6pm.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Knowledge",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/v1/brain/knowledge",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "brain",
+                "knowledge"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Knowledge",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/v1/brain/knowledge/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "brain",
+                "knowledge",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Our business hours are Monday to Friday, 9am to 7pm.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Knowledge",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/v1/brain/knowledge/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "brain",
+                "knowledge",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Brain Config",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/v1/brain/config",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "brain",
+                "config"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Test Brain",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/v1/brain/test",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "brain",
+                "test"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"What are your business hours?\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Handoffs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/v1/brain/handoffs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "brain",
+                "handoffs"
+              ]
             }
           }
         }
@@ -784,6 +1111,106 @@
               ]
             },
             "description": "ADMIN key."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhook Deliveries",
+      "description": "Delivery log, retry and test (WEBHOOKS_MANAGE). The URL and secret are set in the dashboard.",
+      "item": [
+        {
+          "name": "List Deliveries",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/v1/webhooks/deliveries?page=0&size=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                "deliveries"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Delivery",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/v1/webhooks/deliveries/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                "deliveries",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retry Delivery",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/v1/webhooks/deliveries/:id/retry",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                "deliveries",
+                ":id",
+                "retry"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Send Test Event",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/v1/webhooks/deliveries/test",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                "deliveries",
+                "test"
+              ]
+            }
           }
         }
       ]
