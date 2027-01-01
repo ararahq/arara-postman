@@ -37,10 +37,25 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
             ],
-            "url": { "raw": "{{base_url}}/v1/messages", "host": ["{{base_url}}"], "path": ["v1", "messages"] },
+            "url": {
+              "raw": "{{base_url}}/v1/messages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "messages"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"receiver\": \"whatsapp:+5511999999999\",\n  \"templateName\": \"hello_world\",\n  \"variables\": [\"João\"]\n}"
@@ -52,9 +67,21 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "url": { "raw": "{{base_url}}/v1/messages", "host": ["{{base_url}}"], "path": ["v1", "messages"] },
+            "url": {
+              "raw": "{{base_url}}/v1/messages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "messages"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"receiver\": \"whatsapp:+5511999999999\",\n  \"body\": \"Hello from Arara!\"\n}"
@@ -66,9 +93,21 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "url": { "raw": "{{base_url}}/v1/messages", "host": ["{{base_url}}"], "path": ["v1", "messages"] },
+            "url": {
+              "raw": "{{base_url}}/v1/messages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "messages"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"receiver\": \"whatsapp:+5511999999999\",\n  \"templateName\": \"invoice_ready\",\n  \"variables\": [\"João\", \"Janeiro\"],\n  \"media_url\": \"https://example.com/invoice.pdf\"\n}"
@@ -80,9 +119,21 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "url": { "raw": "{{base_url}}/v1/messages", "host": ["{{base_url}}"], "path": ["v1", "messages"] },
+            "url": {
+              "raw": "{{base_url}}/v1/messages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "messages"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"receiver\": \"whatsapp:+5511999999999\",\n  \"templateName\": \"reminder\",\n  \"variables\": [\"João\"],\n  \"scheduledAt\": \"2026-04-10T10:00:00Z\"\n}"
@@ -93,7 +144,23 @@
           "name": "Get Message Status",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/messages/:internalId", "host": ["{{base_url}}"], "path": ["v1", "messages", ":internalId"], "variable": [{ "key": "internalId", "value": "ara_msg_xxxxx" }] }
+            "url": {
+              "raw": "{{base_url}}/v1/messages/:internalId",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "messages",
+                ":internalId"
+              ],
+              "variable": [
+                {
+                  "key": "internalId",
+                  "value": "ara_msg_xxxxx"
+                }
+              ]
+            }
           }
         }
       ]
@@ -106,7 +173,16 @@
           "name": "List Templates",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/templates", "host": ["{{base_url}}"], "path": ["v1", "templates"] }
+            "url": {
+              "raw": "{{base_url}}/v1/templates",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "templates"
+              ]
+            }
           }
         },
         {
@@ -114,9 +190,21 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "url": { "raw": "{{base_url}}/v1/templates", "host": ["{{base_url}}"], "path": ["v1", "templates"] },
+            "url": {
+              "raw": "{{base_url}}/v1/templates",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "templates"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"order_confirmation\",\n  \"category\": \"UTILITY\",\n  \"body\": \"Hi {{1}}, your order #{{2}} has been confirmed!\",\n  \"language\": \"en\",\n  \"samples\": {\n    \"1\": \"John\",\n    \"2\": \"12345\"\n  }\n}"
@@ -127,28 +215,94 @@
           "name": "Get Template",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/templates/:id", "host": ["{{base_url}}"], "path": ["v1", "templates", ":id"], "variable": [{ "key": "id", "value": "" }] }
+            "url": {
+              "raw": "{{base_url}}/v1/templates/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "templates",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
           }
         },
         {
           "name": "Get Template Status",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/templates/:id/status", "host": ["{{base_url}}"], "path": ["v1", "templates", ":id", "status"], "variable": [{ "key": "id", "value": "" }] }
+            "url": {
+              "raw": "{{base_url}}/v1/templates/:id/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "templates",
+                ":id",
+                "status"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
           }
         },
         {
           "name": "Get Template Analytics",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/templates/:id/analytics", "host": ["{{base_url}}"], "path": ["v1", "templates", ":id", "analytics"], "variable": [{ "key": "id", "value": "" }] }
+            "url": {
+              "raw": "{{base_url}}/v1/templates/:id/analytics",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "templates",
+                ":id",
+                "analytics"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
           }
         },
         {
           "name": "Delete Template",
           "request": {
             "method": "DELETE",
-            "url": { "raw": "{{base_url}}/v1/templates/:id", "host": ["{{base_url}}"], "path": ["v1", "templates", ":id"], "variable": [{ "key": "id", "value": "" }] }
+            "url": {
+              "raw": "{{base_url}}/v1/templates/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "templates",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
           }
         }
       ]
@@ -162,10 +316,25 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
             ],
-            "url": { "raw": "{{base_url}}/v1/campaigns", "host": ["{{base_url}}"], "path": ["v1", "campaigns"] },
+            "url": {
+              "raw": "{{base_url}}/v1/campaigns",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "campaigns"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Welcome Campaign\",\n  \"templateName\": \"hello_world\",\n  \"contacts\": [\n    {\n      \"to\": \"whatsapp:+5511999999999\",\n      \"variables\": [\"João\"]\n    },\n    {\n      \"to\": \"whatsapp:+5511988888888\",\n      \"variables\": [\"Maria\"]\n    }\n  ]\n}"
@@ -176,34 +345,64 @@
           "name": "List Campaigns",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/campaigns", "host": ["{{base_url}}"], "path": ["v1", "campaigns"] }
+            "url": {
+              "raw": "{{base_url}}/v1/campaigns",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "campaigns"
+              ]
+            }
           }
         },
         {
           "name": "Get Campaign",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/campaigns/:id", "host": ["{{base_url}}"], "path": ["v1", "campaigns", ":id"], "variable": [{ "key": "id", "value": "" }] }
+            "url": {
+              "raw": "{{base_url}}/v1/campaigns/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "campaigns",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
           }
         },
         {
           "name": "Estimate Campaign Cost",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/campaigns/estimate?templateName=hello_world&count=100", "host": ["{{base_url}}"], "path": ["v1", "campaigns", "estimate"], "query": [{ "key": "templateName", "value": "hello_world" }, { "key": "count", "value": "100" }] }
-          }
-        },
-        {
-          "name": "Import Campaign (CSV)",
-          "request": {
-            "method": "POST",
-            "url": { "raw": "{{base_url}}/v1/campaigns/import", "host": ["{{base_url}}"], "path": ["v1", "campaigns", "import"] },
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                { "key": "file", "type": "file", "src": "" },
-                { "key": "templateName", "value": "hello_world", "type": "text" },
-                { "key": "name", "value": "CSV Campaign", "type": "text" }
+            "url": {
+              "raw": "{{base_url}}/v1/campaigns/estimate?templateName=hello_world&count=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "campaigns",
+                "estimate"
+              ],
+              "query": [
+                {
+                  "key": "templateName",
+                  "value": "hello_world"
+                },
+                {
+                  "key": "count",
+                  "value": "100"
+                }
               ]
             }
           }
@@ -218,14 +417,60 @@
           "name": "List Conversations",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/conversations?page=0&size=20", "host": ["{{base_url}}"], "path": ["v1", "conversations"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "20" }] }
+            "url": {
+              "raw": "{{base_url}}/v1/conversations?page=0&size=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "conversations"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
           }
         },
         {
           "name": "Get Conversation Messages",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/conversations/:conversationId/messages?page=0&size=50", "host": ["{{base_url}}"], "path": ["v1", "conversations", ":conversationId", "messages"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "50" }], "variable": [{ "key": "conversationId", "value": "" }] }
+            "url": {
+              "raw": "{{base_url}}/v1/conversations/:conversationId/messages?page=0&size=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "conversations",
+                ":conversationId",
+                "messages"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "50"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "conversationId",
+                  "value": ""
+                }
+              ]
+            }
           }
         },
         {
@@ -233,26 +478,32 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "url": { "raw": "{{base_url}}/v1/conversations/:conversationId/reply", "host": ["{{base_url}}"], "path": ["v1", "conversations", ":conversationId", "reply"], "variable": [{ "key": "conversationId", "value": "" }] },
+            "url": {
+              "raw": "{{base_url}}/v1/conversations/:conversationId/reply",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "conversations",
+                ":conversationId",
+                "reply"
+              ],
+              "variable": [
+                {
+                  "key": "conversationId",
+                  "value": ""
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"body\": \"Thanks for reaching out! How can I help?\"\n}"
-            }
-          }
-        },
-        {
-          "name": "Send Template via Conversation",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "url": { "raw": "{{base_url}}/v1/conversations/send-template", "host": ["{{base_url}}"], "path": ["v1", "conversations", "send-template"] },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"phoneNumber\": \"+5511999999999\",\n  \"templateName\": \"follow_up\",\n  \"variables\": [\"João\"]\n}"
             }
           }
         }
@@ -266,14 +517,49 @@
           "name": "List Contacts",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/contacts?page=0&size=20", "host": ["{{base_url}}"], "path": ["v1", "contacts"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "20" }] }
+            "url": {
+              "raw": "{{base_url}}/v1/contacts?page=0&size=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "contacts"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
           }
         },
         {
           "name": "Get Contact by Phone",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/contacts/:phone", "host": ["{{base_url}}"], "path": ["v1", "contacts", ":phone"], "variable": [{ "key": "phone", "value": "+5511999999999" }] }
+            "url": {
+              "raw": "{{base_url}}/v1/contacts/:phone",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "contacts",
+                ":phone"
+              ],
+              "variable": [
+                {
+                  "key": "phone",
+                  "value": "+5511999999999"
+                }
+              ]
+            }
           }
         },
         {
@@ -281,9 +567,22 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "url": { "raw": "{{base_url}}/v1/contacts/batch", "host": ["{{base_url}}"], "path": ["v1", "contacts", "batch"] },
+            "url": {
+              "raw": "{{base_url}}/v1/contacts/batch",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "contacts",
+                "batch"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "[\n  {\n    \"name\": \"João Silva\",\n    \"phone\": \"+5511999999999\",\n    \"email\": \"joao@example.com\",\n    \"attributes\": { \"plan\": \"pro\" }\n  },\n  {\n    \"name\": \"Maria Santos\",\n    \"phone\": \"+5511988888888\"\n  }\n]"
@@ -294,7 +593,17 @@
           "name": "Contact Statistics",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/contacts/stats", "host": ["{{base_url}}"], "path": ["v1", "contacts", "stats"] }
+            "url": {
+              "raw": "{{base_url}}/v1/contacts/stats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "contacts",
+                "stats"
+              ]
+            }
           }
         }
       ]
@@ -308,144 +617,26 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "url": { "raw": "{{base_url}}/v1/brain/knowledge", "host": ["{{base_url}}"], "path": ["v1", "brain", "knowledge"] },
+            "url": {
+              "raw": "{{base_url}}/v1/brain/knowledge",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "brain",
+                "knowledge"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"content\": \"Our business hours are Monday to Friday, 9am to 6pm.\",\n  \"category\": \"FAQ\"\n}"
             }
-          }
-        },
-        {
-          "name": "Upload Knowledge File",
-          "request": {
-            "method": "POST",
-            "url": { "raw": "{{base_url}}/v1/brain/knowledge/upload", "host": ["{{base_url}}"], "path": ["v1", "brain", "knowledge", "upload"] },
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                { "key": "file", "type": "file", "src": "" }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Search Knowledge Base",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/brain/search?q=business hours", "host": ["{{base_url}}"], "path": ["v1", "brain", "search"], "query": [{ "key": "q", "value": "business hours" }] }
-          }
-        },
-        {
-          "name": "List Knowledge Sources",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/brain/sources", "host": ["{{base_url}}"], "path": ["v1", "brain", "sources"] }
-          }
-        },
-        {
-          "name": "Delete Knowledge Source",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "url": { "raw": "{{base_url}}/v1/brain/sources", "host": ["{{base_url}}"], "path": ["v1", "brain", "sources"] },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"sourceId\": \"src_xxxxx\"\n}"
-            }
-          }
-        },
-        {
-          "name": "Add Brain Rule",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "url": { "raw": "{{base_url}}/v1/brain/rules", "host": ["{{base_url}}"], "path": ["v1", "brain", "rules"] },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"rule\": \"Always respond in Portuguese\",\n  \"priority\": 1\n}"
-            }
-          }
-        },
-        {
-          "name": "List Brain Rules",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/brain/rules", "host": ["{{base_url}}"], "path": ["v1", "brain", "rules"] }
-          }
-        },
-        {
-          "name": "Delete Brain Rule",
-          "request": {
-            "method": "DELETE",
-            "url": { "raw": "{{base_url}}/v1/brain/rules/:id", "host": ["{{base_url}}"], "path": ["v1", "brain", "rules", ":id"], "variable": [{ "key": "id", "value": "" }] }
-          }
-        },
-        {
-          "name": "Get Brain Audit Log",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/brain/audit", "host": ["{{base_url}}"], "path": ["v1", "brain", "audit"] }
-          }
-        },
-        {
-          "name": "Get Brain Stats",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/brain/stats", "host": ["{{base_url}}"], "path": ["v1", "brain", "stats"] }
-          }
-        },
-        {
-          "name": "Analyze Revenue",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "url": { "raw": "{{base_url}}/v1/brain/analyze/revenue", "host": ["{{base_url}}"], "path": ["v1", "brain", "analyze", "revenue"] },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"period\": \"last_30_days\"\n}"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "API Keys",
-      "description": "Manage API keys.",
-      "item": [
-        {
-          "name": "List API Keys",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/api-keys?mode=LIVE", "host": ["{{base_url}}"], "path": ["v1", "api-keys"], "query": [{ "key": "mode", "value": "LIVE" }] }
-          }
-        },
-        {
-          "name": "Create API Key",
-          "request": {
-            "method": "POST",
-            "url": { "raw": "{{base_url}}/v1/api-keys?mode=LIVE", "host": ["{{base_url}}"], "path": ["v1", "api-keys"], "query": [{ "key": "mode", "value": "LIVE" }] }
-          }
-        },
-        {
-          "name": "Reveal Sandbox Key",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/api-keys/sandbox-reveal", "host": ["{{base_url}}"], "path": ["v1", "api-keys", "sandbox-reveal"] }
-          }
-        },
-        {
-          "name": "Revoke API Key",
-          "request": {
-            "method": "DELETE",
-            "url": { "raw": "{{base_url}}/v1/api-keys/:id", "host": ["{{base_url}}"], "path": ["v1", "api-keys", ":id"], "variable": [{ "key": "id", "value": "" }] }
           }
         }
       ]
@@ -458,7 +649,16 @@
           "name": "List Numbers",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/numbers", "host": ["{{base_url}}"], "path": ["v1", "numbers"] }
+            "url": {
+              "raw": "{{base_url}}/v1/numbers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "numbers"
+              ]
+            }
           }
         }
       ]
@@ -471,89 +671,93 @@
           "name": "Get Wallet Balance",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/console/wallet/balance", "host": ["{{base_url}}"], "path": ["v1", "console", "wallet", "balance"] }
+            "url": {
+              "raw": "{{base_url}}/v1/console/wallet/balance",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "console",
+                "wallet",
+                "balance"
+              ]
+            }
           }
         },
         {
           "name": "Get Wallet Transactions",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/console/wallet/transactions", "host": ["{{base_url}}"], "path": ["v1", "console", "wallet", "transactions"] }
-          }
-        },
-        {
-          "name": "Get Billing Status",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/console/billing/status", "host": ["{{base_url}}"], "path": ["v1", "console", "billing", "status"] }
+            "url": {
+              "raw": "{{base_url}}/v1/console/wallet/transactions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "console",
+                "wallet",
+                "transactions"
+              ]
+            }
           }
         },
         {
           "name": "Get Metrics",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/console/metrics", "host": ["{{base_url}}"], "path": ["v1", "console", "metrics"] }
-          }
-        },
-        {
-          "name": "Get Revenue Stats",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/console/revenue-stats", "host": ["{{base_url}}"], "path": ["v1", "console", "revenue-stats"] }
+            "url": {
+              "raw": "{{base_url}}/v1/console/metrics",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "console",
+                "metrics"
+              ]
+            }
           }
         },
         {
           "name": "List Console Messages",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/console/messages", "host": ["{{base_url}}"], "path": ["v1", "console", "messages"] }
+            "url": {
+              "raw": "{{base_url}}/v1/console/messages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "console",
+                "messages"
+              ]
+            }
           }
         },
         {
           "name": "Get Console Message",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/console/messages/:internalId", "host": ["{{base_url}}"], "path": ["v1", "console", "messages", ":internalId"], "variable": [{ "key": "internalId", "value": "" }] }
-          }
-        },
-        {
-          "name": "Check Test Message Eligibility",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{base_url}}/v1/console/test-message/eligibility", "host": ["{{base_url}}"], "path": ["v1", "console", "test-message", "eligibility"] }
-          }
-        },
-        {
-          "name": "Send Test Message",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "url": { "raw": "{{base_url}}/v1/console/test-message", "host": ["{{base_url}}"], "path": ["v1", "console", "test-message"] },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"receiver\": \"+5511999999999\"\n}"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Webhooks",
-      "description": "Cart abandonment webhook.",
-      "item": [
-        {
-          "name": "Cart Abandoned Webhook",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "url": { "raw": "{{base_url}}/webhook/cart", "host": ["{{base_url}}"], "path": ["webhook", "cart"] },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"cartId\": \"cart_123\",\n  \"customerId\": \"cust_456\",\n  \"customerPhone\": \"+5511999999999\",\n  \"items\": [\n    { \"name\": \"Widget\", \"price\": 49.90, \"quantity\": 2 }\n  ],\n  \"totalValue\": 99.80\n}"
+            "url": {
+              "raw": "{{base_url}}/v1/console/messages/:internalId",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "console",
+                "messages",
+                ":internalId"
+              ],
+              "variable": [
+                {
+                  "key": "internalId",
+                  "value": ""
+                }
+              ]
             }
           }
         }
@@ -566,9 +770,19 @@
         {
           "name": "Health Check",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
-            "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] }
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
           }
         }
       ]
